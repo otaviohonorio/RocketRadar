@@ -9,18 +9,14 @@ local L = ns.L
 local MinimapButton = {}
 ns.MinimapButton = MinimapButton
 
-local RIM = 5
 local DEFAULT_ANGLE = 250       -- the other Rocket buttons start at 200, 210 and 235
 local ICON = "Interface\\AddOns\\" .. ADDON .. "\\Textures\\Minimap.png"
 local button
 
-local function Radius() return Minimap:GetWidth() / 2 + RIM end
 
 local function UpdatePosition()
     local angle = math.rad(ns.db.minimap.angle or DEFAULT_ANGLE)
-    local radius = Radius()
-    button:ClearAllPoints()
-    button:SetPoint("CENTER", Minimap, "CENTER", math.cos(angle) * radius, math.sin(angle) * radius)
+    ns.Style.MinimapPoint(button, angle)   -- round or square: Style.lua (26/11)
 end
 
 local function OnDragUpdate()
@@ -84,7 +80,7 @@ function MinimapButton.Create()
     end)
     button:SetScript("OnLeave", GameTooltip_Hide)
 
-    Minimap:HookScript("OnSizeChanged", UpdatePosition)
+    ns.Style.MinimapFollow(UpdatePosition)
     UpdatePosition()
     button:SetShown(ns.db.minimapButton ~= false)
     return button
