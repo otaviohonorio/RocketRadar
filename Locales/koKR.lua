@@ -277,3 +277,17 @@ L["yellow and blinking: you passed the tank's threat"] =
 L["red: another player took it from the tank"] =
     "빨강: 다른 플레이어가 방어 전담에게서 가져감"
 L["You passed the tank's threat"] = "방어 전담의 위협 수준을 넘음"
+
+-- (27/11/2026) the player's own frame (PlayerDebuffs.lua); the game's words where it has them
+L["Player frame"] = "플레이어 개체창"
+L["Debuffs above the frame"] = "개체창 위의 약화 효과"
+L["Above your own frame, the same icons as beside the party frame. The game itself reads the debuff: it works in a fight."] =
+    "내 개체창 위에 파티 개체창 옆과 같은 아이콘을 표시합니다. 약화 효과는 게임이 직접 읽으므로 전투 중에도 작동합니다."
+L["Light the frame in the type's colour"] = "유형 색상으로 개체창 강조"
+L["While something that can be removed is on you, your frame lights up in its type's colour. With two types, the first one's."] =
+    "해제할 수 있는 효과가 걸려 있는 동안 내 개체창이 그 유형의 색으로 빛납니다. 두 유형이면 첫 번째 유형의 색입니다."
+L["In a group"] = "파티 참여 시"
+L["Automatic: hidden while the party frame already shows you with these icons, so nothing shows twice."] =
+    "자동: 파티 개체창이 이미 이 아이콘으로 나를 표시하는 동안에는 숨겨서 같은 정보가 두 번 나오지 않습니다."
+L["Always"] = "항상"
+L["Hide"] = "숨기기"

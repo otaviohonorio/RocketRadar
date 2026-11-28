@@ -105,20 +105,22 @@ end
 
 ---"all" or "mine". (04/11) "What I can remove" for a player who removes NOTHING (a Death Knight, a Warrior...) showed
 ---an empty right side in a whole key (the user: "o lado direito não funcionou, não mostrou nada"): for them it is "all".
-function Debuffs.Mode()
-    if ns.db.dispelMode == "all" or not Debuffs.CanDispel() then return "all" end
+---`choice`: the setting to follow (the party frame's `dispelMode` when nil; the player frame has its own, 27/11).
+function Debuffs.Mode(choice)
+    if choice == nil then choice = ns.db.dispelMode end
+    if choice == "all" or not Debuffs.CanDispel() then return "all" end
     return "mine"
 end
 
 ---"HARMFUL|RAID": what the player can remove; "HARMFUL|DISPELLABLE": every debuff that has a dispel type.
-function Debuffs.MineFilter()
-    return Debuffs.Mode() == "all" and "HARMFUL|DISPELLABLE" or "HARMFUL|RAID"
+function Debuffs.MineFilter(choice)
+    return Debuffs.Mode(choice) == "all" and "HARMFUL|DISPELLABLE" or "HARMFUL|RAID"
 end
 
 ---The boss's or role's debuff that the first group does not already show (nor the root/slow group, while it is on).
-function Debuffs.BossFilter()
-    local f = Debuffs.Mode() == "all" and "HARMFUL|!DISPELLABLE" or "HARMFUL|!RAID"
-    if Debuffs.MoveOn() then f = f .. "|!CROWD_CONTROL" end
+function Debuffs.BossFilter(choice)
+    local f = Debuffs.Mode(choice) == "all" and "HARMFUL|!DISPELLABLE" or "HARMFUL|!RAID"
+    if Debuffs.MoveOn(choice) then f = f .. "|!CROWD_CONTROL" end
     return f
 end
 
@@ -136,9 +138,10 @@ function Debuffs.CanFree()
 end
 
 ---The root/slow group: on, and in "What I can remove" only for who can free a teammate.
-function Debuffs.MoveOn()
-    if ns.db.debuffs == false or ns.db.moveDebuffs == false then return false end
-    return Debuffs.Mode() == "all" or Debuffs.CanFree()
+function Debuffs.MoveOn(choice)
+    if ns.db.moveDebuffs == false then return false end
+    if choice == nil and ns.db.debuffs == false then return false end
+    return Debuffs.Mode(choice) == "all" or Debuffs.CanFree()
 end
 
 local function TypesOn()
@@ -175,6 +178,7 @@ local function MineCandidates()
     if all then return {} end
     return { includeDispelTypes = on }
 end
+Debuffs.MineCandidates = MineCandidates
 
 local function ColorMap()
     local map = {}
@@ -184,6 +188,8 @@ local function ColorMap()
     end
     return map
 end
+
+Debuffs.ColorMap = ColorMap
 
 local function LetterMap()
     local map = {}
@@ -247,7 +253,7 @@ local function Register(button, kind)
     local style = Enum.CustomAuraButtonDispelTypeTextureStyle
     -- (05/11) the game's CustomAuraButtonTemplate has NO size (Blizzard_CustomAuraButton.xml): without this every
     -- button the engine showed was 0x0, and the right side never showed a thing (diary: sz=0x0 on all 30)
-    button:SetSize(Debuffs.SIZE, Debuffs.SIZE)
+    button:SetSize(p.size or Debuffs.SIZE, p.size or Debuffs.SIZE)
     pcall(button.ClearDispelTypeTextures, button)
     button:SetIcon(p.icon)
     button:SetDurationCooldown(p.cd)
@@ -274,13 +280,15 @@ local function Register(button, kind)
     end
 end
 
-local function Initialize(rec, kind)
+local function Initialize(rec, kind, size)
+    size = size or Debuffs.SIZE
     return function(button)
         button:EnableMouse(false)
         if button.SetMouseMotionEnabled then button:SetMouseMotionEnabled(false) end
-        Try("size", button.SetSize, button, Debuffs.SIZE, Debuffs.SIZE)
-        button.rr = Debuffs.Dress(button, Debuffs.SIZE)
+        Try("size", button.SetSize, button, size, size)
+        button.rr = Debuffs.Dress(button, size)
         button.rr.kind = kind
+        button.rr.size = size
         -- the dark covers the time already gone and grows with it: the ring empties (the game's buffs do the same)
         button.rr.cd:SetReverse(true)
         rec.buttons[#rec.buttons + 1] = button
@@ -289,12 +297,17 @@ local function Initialize(rec, kind)
     end
 end
 
-local function Layout(index, first)
+local function Layout(index, first, size)
+    size = size or Debuffs.SIZE
     return {
-        elementWidth = Debuffs.SIZE, elementHeight = Debuffs.SIZE, elementSpacing = GAP,
+        elementWidth = size, elementHeight = size, elementSpacing = GAP,
         groupSpacing = first and 0 or Debuffs.GROUP_GAP, layoutIndex = index,
     }
 end
+
+-- (27/11) the player frame (PlayerDebuffs.lua) builds the same three groups on its own container
+Debuffs.Initialize, Debuffs.Layout, Debuffs.Register, Debuffs.Try, Debuffs.Secret = Initialize, Layout, Register, Try, Secret
+Debuffs.GROUPS = { MINE = MINE, MOVE = MOVE, BOSS = BOSS, MAX_MINE = MAX_MINE, MAX_MOVE = MAX_MOVE, MAX_BOSS = MAX_BOSS }
 
 ---Where the container sits: to the right of the frame, after the cast's slot, its middle on the frame's middle.
 -- (05/11, the user's choice) the debuffs touch the frame, with no hole: the cast's icon comes AFTER the last debuff

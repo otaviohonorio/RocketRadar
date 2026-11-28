@@ -266,3 +266,17 @@ L["yellow and blinking: you passed the tank's threat"] =
 L["red: another player took it from the tank"] =
     "紅色：其他玩家從坦克身上搶走了敵人"
 L["You passed the tank's threat"] = "你的威脅值超過了坦克"
+
+-- (27/11/2026) the player's own frame (PlayerDebuffs.lua); the game's words where it has them
+L["Player frame"] = "玩家框架"
+L["Debuffs above the frame"] = "框架上方的減益效果"
+L["Above your own frame, the same icons as beside the party frame. The game itself reads the debuff: it works in a fight."] =
+    "在你自己的框架上方顯示與隊伍框架旁相同的圖示。減益效果由遊戲本身讀取：戰鬥中也有效。"
+L["Light the frame in the type's colour"] = "以類型顏色點亮框架"
+L["While something that can be removed is on you, your frame lights up in its type's colour. With two types, the first one's."] =
+    "當你身上有可以驅散的效果時，你的框架會以其類型的顏色亮起。有兩種類型時，使用第一種的顏色。"
+L["In a group"] = "組隊時"
+L["Automatic: hidden while the party frame already shows you with these icons, so nothing shows twice."] =
+    "自動：當隊伍框架已用這些圖示顯示你時隱藏，避免重複顯示。"
+L["Always"] = "永遠"
+L["Hide"] = "隱藏"

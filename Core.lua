@@ -41,6 +41,13 @@ ns.defaults = {
     dispelMode = "all",
     bossDebuffs = true,
     moveDebuffs = true,       -- (04/11) a root or a slow without a dispel type, in light blue (Debuffs.lua, MOVE)
+    -- (27/11/2026) the player's own frame (PlayerDebuffs.lua): the icons above it, the glow around it, which debuffs
+    -- (the preview's default: what I remove), and in a group "auto" (hidden while the party frame already shows them)
+    playerDebuffs = true,
+    playerGlow = true,
+    playerDispelMode = "mine",
+    playerInGroup = "auto",   -- auto / show / hide
+    playerSize = 34,
     alertChannel = "Master",  -- the alerts' sounds (Alerts.lua); alerts = { [kind] = "me"/"group" }: every one off at first
     -- dispelOff = { [type] = true }: types turned off; colors = { [key] = { r, g, b } }: nil = the game's colour
 }

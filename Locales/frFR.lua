@@ -300,3 +300,17 @@ L["yellow and blinking: you passed the tank's threat"] =
 L["red: another player took it from the tank"] =
     "rouge : un autre joueur l'a pris au tank"
 L["You passed the tank's threat"] = "Vous dépassez la menace du tank"
+
+-- (27/11/2026) the player's own frame (PlayerDebuffs.lua); the game's words where it has them
+L["Player frame"] = "Cadre du joueur"
+L["Debuffs above the frame"] = "Affaiblissements au-dessus du cadre"
+L["Above your own frame, the same icons as beside the party frame. The game itself reads the debuff: it works in a fight."] =
+    "Au-dessus de votre propre cadre, les mêmes icônes qu'à côté du cadre du groupe. C'est le jeu lui-même qui lit l'affaiblissement : cela fonctionne en combat."
+L["Light the frame in the type's colour"] = "Éclairer le cadre de la couleur du type"
+L["While something that can be removed is on you, your frame lights up in its type's colour. With two types, the first one's."] =
+    "Tant que vous portez quelque chose qui peut être dissipé, votre cadre s'éclaire de la couleur de son type. Avec deux types, de celle du premier."
+L["In a group"] = "En groupe"
+L["Automatic: hidden while the party frame already shows you with these icons, so nothing shows twice."] =
+    "Automatique : masqué tant que le cadre du groupe vous montre déjà avec ces icônes, pour que rien n'apparaisse deux fois."
+L["Always"] = "Toujours"
+L["Hide"] = "Cacher"

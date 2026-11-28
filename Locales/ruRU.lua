@@ -291,3 +291,17 @@ L["yellow and blinking: you passed the tank's threat"] =
 L["red: another player took it from the tank"] =
     "красный: другой игрок перехватил его у танка"
 L["You passed the tank's threat"] = "Вы обогнали танка по угрозе"
+
+-- (27/11/2026) the player's own frame (PlayerDebuffs.lua); the game's words where it has them
+L["Player frame"] = "Рамка игрока"
+L["Debuffs above the frame"] = "Отриц. эффекты над рамкой"
+L["Above your own frame, the same icons as beside the party frame. The game itself reads the debuff: it works in a fight."] =
+    "Над вашей рамкой — те же значки, что рядом с рамкой группы. Отрицательный эффект читает сама игра, поэтому это работает в бою."
+L["Light the frame in the type's colour"] = "Подсвечивать рамку цветом типа"
+L["While something that can be removed is on you, your frame lights up in its type's colour. With two types, the first one's."] =
+    "Пока на вас есть то, что можно снять, ваша рамка светится цветом его типа. При двух типах — цветом первого."
+L["In a group"] = "В группе"
+L["Automatic: hidden while the party frame already shows you with these icons, so nothing shows twice."] =
+    "Автоматически: скрыто, пока рамка группы уже показывает вас с этими значками, чтобы ничего не повторялось."
+L["Always"] = "Всегда"
+L["Hide"] = "Скрыть"

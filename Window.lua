@@ -631,7 +631,28 @@ local function DebuffsTab(f)
     for _, row in ipairs(Rows()) do y = DebuffRow(f, x, y, row) end
     RefreshSamples()   -- "what it is" and "who removes it" of each type, by the mode in force (they were blank until a change)
     y = Note(f, x, y - 4, FULL_W, L["Colour: a click picks one, a right click goes back to the game's. The symbol and the letters are the game's own."])
-    return y
+    -- (27/11) the player's own frame (PlayerDebuffs.lua; the preview the user approved: "pode fazer"). The game's own
+    -- names: the Edit Mode's "Player Frame", the damage meter's "In Group", ALWAYS and HIDE.
+    local apply = function() if ns.PlayerDebuffs then ns.PlayerDebuffs.Refresh() end end
+    local top = Section(f, { x = x, width = FULL_W }, y - 6, rawget(_G, "HUD_EDIT_MODE_PLAYER_FRAME_LABEL") or L["Player frame"])
+    local y1 = Check(f, Left(), top, "playerDebuffs", L["Debuffs above the frame"],
+        L["Above your own frame, the same icons as beside the party frame. The game itself reads the debuff: it works in a fight."], apply, true)
+    y1 = Check(f, Left(), y1, "playerGlow", L["Light the frame in the type's colour"],
+        L["While something that can be removed is on you, your frame lights up in its type's colour. With two types, the first one's."], apply, true)
+    y1 = Choice(f, Left(), y1, "playerDispelMode", L["Which debuffs"],
+        L["What I can remove: only the types your specialization removes. All: every debuff that has a type, whoever can remove it."], {
+            { value = "mine", text = L["What I can remove"] },
+            { value = "all", text = L["All"] },
+        }, apply)
+    local y2 = Choice(f, Right(), top, "playerInGroup",
+        rawget(_G, "HUD_EDIT_MODE_SETTING_DAMAGE_METER_VISIBILITY_IN_GROUP") or L["In a group"],
+        L["Automatic: hidden while the party frame already shows you with these icons, so nothing shows twice."], {
+            { value = "auto", text = L["Automatic"] },
+            { value = "show", text = rawget(_G, "ALWAYS") or L["Always"] },
+            { value = "hide", text = rawget(_G, "HIDE") or L["Hide"] },
+        }, apply)
+    y2 = Slider(f, Right(), y2, "playerSize", L["Icon size"], L["How large the icons are."], 20, 48, 2, 34, apply)
+    return math.min(y1, y2)
 end
 
 -- Tab "Alerts": what warns you at the top of the screen, and the sound.

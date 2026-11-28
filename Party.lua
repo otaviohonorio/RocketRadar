@@ -706,6 +706,15 @@ local function FrameFor(unit, groupOnly)
     end
 end
 
+---(27/11) The player's OWN frame (the portrait one), apart from the group frames: the game's PlayerFrame when really
+---seen, else the one another UI draws (FindOthers, by the unit attribute). Returns the frame and whether it is the game's.
+function Party.SoloFrame()
+    local pf = rawget(_G, "PlayerFrame")
+    if pf and Seen(pf) then return pf, true end
+    if not othersSolo then Party.FindOthers() end
+    if othersSolo and Seen(othersSolo) then return othersSolo, false end
+end
+
 -- A cell at another size: the cell, and both rounded masks in the art's proportion (lesson L-045).
 function Party.Resize(cell, size)
     if cell.size == size then return end
