@@ -22,9 +22,8 @@ L["Important only"] = "Nur wichtige"
 L["All"] = "Alle"
 L["Important: only what the game itself marks as important. In a key the addon cannot read the spell, so it cannot have a list of its own."] =
     "Wichtige: nur, was das Spiel selbst als wichtig markiert. In einem Schlüsselstein kann das Addon den Zauber nicht lesen, also kann es keine eigene Liste haben."
-L["Spread enemy plates (game option)"] = "Gegnerische Namensplaketten stapeln"
-L["The game's own setting. Plates push each other apart, so two bars rarely cover one another."] =
-    "Eine Option des Spiels selbst. Die Namensplaketten weichen einander aus, sodass sich zwei Leisten kaum überdecken."
+L["Stack Nameplates"] = "Namensplaketten stapeln"
+L["Stack Nameplates for Enemy units."] = "Namensplaketten von gegnerischen Einheiten stapeln."
 L["This option cannot change in combat."] = "Diese Option kann im Kampf nicht geändert werden."
 
 L["Show who holds each mob"] = "Zeigen, wer welchen Gegner hält"

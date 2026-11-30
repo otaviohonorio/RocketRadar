@@ -21,9 +21,8 @@ L["Important only"] = "僅重要施法"
 L["All"] = "全部"
 L["Important: only what the game itself marks as important. In a key the addon cannot read the spell, so it cannot have a list of its own."] =
     "重要：只限遊戲本身標為重要的施法。在傳奇鑰石地城中插件無法讀取法術，因此無法自建清單。"
-L["Spread enemy plates (game option)"] = "堆疊敵方名條（遊戲選項）"
-L["The game's own setting. Plates push each other apart, so two bars rarely cover one another."] =
-    "遊戲本身的設定。名條會互相推開，生命條很少互相遮擋。"
+L["Stack Nameplates"] = "堆疊名條"
+L["Stack Nameplates for Enemy units."] = "堆疊敵方單位的名條。"
 L["This option cannot change in combat."] = "戰鬥中無法變更此選項。"
 
 L["Show who holds each mob"] = "顯示每個敵人在誰身上"

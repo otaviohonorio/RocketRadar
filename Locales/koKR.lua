@@ -22,9 +22,8 @@ L["Important only"] = "중요한 시전만"
 L["All"] = "전체"
 L["Important: only what the game itself marks as important. In a key the addon cannot read the spell, so it cannot have a list of its own."] =
     "중요: 게임이 직접 중요로 표시한 것만. 신화+에서는 애드온이 주문을 읽을 수 없어 자체 목록을 둘 수 없습니다."
-L["Spread enemy plates (game option)"] = "적 이름표 상하 정렬 (게임 설정)"
-L["The game's own setting. Plates push each other apart, so two bars rarely cover one another."] =
-    "게임 자체 설정입니다. 이름표가 서로 밀어내어 막대가 겹치는 일이 거의 없습니다."
+L["Stack Nameplates"] = "이름표 상하 정렬"
+L["Stack Nameplates for Enemy units."] = "적 대상 이름표를 상하 정렬합니다."
 L["This option cannot change in combat."] = "이 설정은 전투 중에 바꿀 수 없습니다."
 
 L["Show who holds each mob"] = "각 적을 누가 잡고 있는지 표시"

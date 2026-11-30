@@ -21,9 +21,8 @@ L["Important only"] = "仅重要施法"
 L["All"] = "全部"
 L["Important: only what the game itself marks as important. In a key the addon cannot read the spell, so it cannot have a list of its own."] =
     "重要：只限游戏本身标为重要的施法。在史诗钥石地下城中插件无法读取法术，因此无法自建列表。"
-L["Spread enemy plates (game option)"] = "堆叠敌方姓名板（游戏选项）"
-L["The game's own setting. Plates push each other apart, so two bars rarely cover one another."] =
-    "游戏自带的设置。姓名板会互相推开，生命条很少互相遮挡。"
+L["Stack Nameplates"] = "堆叠姓名板"
+L["Stack Nameplates for Enemy units."] = "堆叠敌方单位姓名板。"
 L["This option cannot change in combat."] = "战斗中无法更改此选项。"
 
 L["Show who holds each mob"] = "显示每个敌人在谁身上"

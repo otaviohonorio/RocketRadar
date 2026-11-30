@@ -22,9 +22,8 @@ L["Important only"] = "Importantes seulement"
 L["All"] = "Tous"
 L["Important: only what the game itself marks as important. In a key the addon cannot read the spell, so it cannot have a list of its own."] =
     "Importantes : seulement ce que le jeu lui-même marque comme important. Dans une clé, l'add-on ne peut pas lire le sort, il ne peut donc pas avoir sa propre liste."
-L["Spread enemy plates (game option)"] = "Empiler les barres d'info ennemies"
-L["The game's own setting. Plates push each other apart, so two bars rarely cover one another."] =
-    "Un réglage du jeu lui-même. Les barres d'info s'écartent les unes des autres, et deux barres se recouvrent rarement."
+L["Stack Nameplates"] = "Superposer les barres d’info"
+L["Stack Nameplates for Enemy units."] = "Superpose les barres d’info des unités adverses."
 L["This option cannot change in combat."] = "Cette option ne peut pas être modifiée en combat."
 
 L["Show who holds each mob"] = "Afficher qui tient chaque ennemi"

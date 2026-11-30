@@ -93,10 +93,12 @@ local function CastColors(f, c, y, prefix)
     return y
 end
 
--- The game's own option, kept in the game's variable, never in ours (and never changed in combat).
+-- The game's own option, kept in the game's variable, never in ours (and never changed in combat). Its NAME and tip
+-- are the game's too (Options > Nameplates, "Stack Nameplates" > "Enemy units"), so the player finds the same option
+-- in the game's menu (30/11/2026: an invented name, "Spread enemy plates", left the user asking what it was; L-139).
 local function Stacking(f, c, y)
-    local y2, box = S.Check(f, c.x, y, c.col, L["Spread enemy plates (game option)"],
-        L["The game's own setting. Plates push each other apart, so two bars rarely cover one another."],
+    local y2, box = S.Check(f, c.x, y, c.col, rawget(_G, "UNIT_NAMEPLATES_ENABLE_STACKING") or L["Stack Nameplates"],
+        rawget(_G, "UNIT_NAMEPLATES_STACK_ENEMY_UNITS_TOOLTIP") or L["Stack Nameplates for Enemy units."],
         function() return C_CVar.GetCVarBitfield("nameplateStackingTypes", Enum.NamePlateStackType.Enemy) end,
         function(v)
             if InCombatLockdown() then

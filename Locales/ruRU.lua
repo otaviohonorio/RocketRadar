@@ -22,9 +22,8 @@ L["Important only"] = "Только важные"
 L["All"] = "Все"
 L["Important: only what the game itself marks as important. In a key the addon cannot read the spell, so it cannot have a list of its own."] =
     "Важные: только то, что сама игра отмечает как важное. В ключе аддон не может прочитать заклинание, поэтому своего списка у него быть не может."
-L["Spread enemy plates (game option)"] = "Разносить индикаторы противников"
-L["The game's own setting. Plates push each other apart, so two bars rarely cover one another."] =
-    "Это параметр самой игры. Индикаторы расходятся друг от друга, поэтому одна полоса редко закрывает другую."
+L["Stack Nameplates"] = "Показывать индикаторы друг над другом"
+L["Stack Nameplates for Enemy units."] = "Показывать индикаторы врагов друг над другом."
 L["This option cannot change in combat."] = "Этот параметр нельзя менять в бою."
 
 L["Show who holds each mob"] = "У кого какой противник"
