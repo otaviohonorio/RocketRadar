@@ -1,4 +1,4 @@
-## Interface: 120100, 120105
+## Interface: 120105, 120107
 ## Title: |cffff6a00Rocket|r Radar
 ## Notes: Adds to the game's own nameplates, without replacing them: what to interrupt, in front of the pile, and who holds each mob.
 ## Notes-ptBR: Soma às placas do próprio jogo, sem trocá-las: o que interromper, à frente da pilha, e com quem está cada mob.
